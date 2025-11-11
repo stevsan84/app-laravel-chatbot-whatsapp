@@ -6,7 +6,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    //return view('welcome');
+    return redirect('/contacto');
 });
 
 /*Route::get('/usuario', function () {
@@ -21,7 +22,7 @@ Route::get('/usuario/{id}/edit',[UsuarioController::class, "edit"]);
 Route::put('/usuario/{id}',[UsuarioController::class, "update"]);
 Route::delete('/usuario/{id}',[UsuarioController::class, "destroy"]);
 
-Route::resource("contacto", ContactoController::class);
+Route::resource("contacto", ContactoController::class)->middleware('auth');
 
 Auth::routes();
 

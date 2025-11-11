@@ -1,0 +1,58 @@
+### Enviar mensaje desde Evolution API
+POST http://localhost:7777/message/sendText/aplicacion1
+Content-Type: application/json
+apikey: F1B0B6DFE1A8-4354-AFB9-12260F09F28A
+
+{
+    "number": "593987614906",
+    "text": "Hola desde Evolution API",
+    "delay": 2000
+}
+
+
+### Enviar mensaje de texto desde Laravel
+POST http://127.0.0.1:8000/api/mensaje/enviar
+Content-Type: application/json
+Accept: application/json
+
+{
+    "number": "593987614906",
+    "type": "text",
+    "message": "Hola desde Laravel"
+}
+
+### Enviar mensaje de imagen desde Laravel
+POST http://127.0.0.1:8000/api/mensaje/enviar
+Content-Type: application/json
+Accept: application/json
+
+{
+    "number": "593987614906",
+    "type": "image",
+    "message": "descripción de la imagen",
+    "file_url": "https://i.ytimg.com/vi/gUTlna-KcVE/maxresdefault.jpg"
+}
+
+### Enviar mensaje de documento desde Laravel
+POST http://127.0.0.1:8000/api/mensaje/enviar
+Content-Type: application/json
+Accept: application/json
+
+{
+    "number": "593987614906",
+    "type": "document",
+    "message": "descripción del documento",
+    "file_url": "https://cityadapt.com/wp-content/uploads/2023/01/Diapositivas-de-la-clase-1.pdf"
+}
+
+
+### Enviar mensaje externo con ngrok
+POST https://orbicularly-nonexpanded-shella.ngrok-free.dev/api/mensaje/enviar
+Content-Type: application/json
+Accept: application/json
+
+{
+    "number": "593987614906",
+    "type": "text",
+    "message": "Hola desde Laravel EXTERNO"
+}
